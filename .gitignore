@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# these hold real names and IDs, so they stay on your computer
+students.csv
+Attendance*.docx

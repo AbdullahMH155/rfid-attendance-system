@@ -78,10 +78,31 @@ def clean(card):
 
 def load_students():
     """Reads students.csv every time, so new students work without a restart."""
-    text = STUDENTS.read_text(encoding="utf-8-sig")
-    separator = ";" if ";" in text.splitlines()[0] else ","  # Excel may save either
-    rows = csv.DictReader(text.splitlines(), delimiter=separator)
-    return {clean(row["card"]): (row["name"].strip(), row["student_id"].strip()) for row in rows}
+    try:
+        data = STUDENTS.read_bytes()
+    except OSError:
+        print(f"{STUDENTS.name} can't be read. Close it and scan again.")
+        return {}
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = data.decode("cp1256")  # how Excel saves Arabic names on Windows
+
+    lines = text.splitlines() or [""]
+    separator = ";" if ";" in lines[0] else ","  # Excel may save either
+    rows = csv.DictReader(lines, delimiter=separator)
+    if not {"card", "name", "student_id"} <= set(rows.fieldnames or []):
+        print(f"The first line of {STUDENTS.name} must be: card,name,student_id")
+        return {}
+
+    students = {}
+    for row in rows:
+        card = clean(row["card"] or "")
+        name = (row["name"] or "").strip()
+        student_id = (row["student_id"] or "").strip()
+        if card:
+            students[card] = (name or student_id or card, student_id or card)
+    return students
 
 
 def lcd_text(name, student_id):

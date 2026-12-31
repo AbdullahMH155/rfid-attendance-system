@@ -18,6 +18,7 @@ Team project at King Abdulaziz University.
 | Already marked + name | Two short beeps | This student is already in today's file |
 | Unknown card + card number | One long beep | The card is not in `students.csv` |
 | No answer from the computer | Three short beeps | The Python program is not running |
+| Card reader not found | No sound | The RC522 is not answering. Check its wires, then press reset on the Arduino |
 
 Each day gets its own file:
 
@@ -50,7 +51,3 @@ Each day gets its own file:
 If the LCD stays blank, change `LCD_ADDRESS` in the sketch from `0x27` to `0x3F`. If the program can't find the Arduino, add its port, for example `--port COM3`.
 
 You can open the Word file during class. While it is open, new scans wait, and they are saved as soon as you close it.
-
-## About this version
-
-The first sketch was lost, so the code was written again in December 2026 for the same hardware. It was tested in a simulator with a virtual card reader and LCD, but not on the real board yet.
